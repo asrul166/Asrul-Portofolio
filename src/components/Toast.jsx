@@ -3,12 +3,20 @@ import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check } from "lucide-react";
 import { onToast } from "../lib/toast";
+import { play } from "../lib/sound";
 
 // Dipasang sekali di App; tampil setiap kali toast("...") dipanggil.
 export default function Toaster() {
   const [item, setItem] = useState(null);
 
-  useEffect(() => onToast((message) => setItem({ message, id: Date.now() })), []);
+  useEffect(
+    () =>
+      onToast((message) => {
+        setItem({ message, id: Date.now() });
+        play.coin();
+      }),
+    []
+  );
 
   useEffect(() => {
     if (!item) return;

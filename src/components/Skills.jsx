@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { RotateCcw } from "lucide-react";
 import SectionTitle from "./SectionTitle";
 import usePointerFine from "../hooks/usePointerFine";
+import { play } from "../lib/sound";
 
 const groups = [
   { label: "Languages", items: ["Java", "Python", "JavaScript", "HTML/CSS"] },
@@ -62,8 +63,14 @@ export default function Skills() {
     setTones(paint([...el.children]));
     width = el.offsetWidth;
     observer.observe(el);
-    document.fonts.ready.then(() => setTones(paint([...el.children])));
-    return () => observer.disconnect();
+    // font dimuat tanpa menahan tampilan, jadi warnai ulang setiap kali ada font yang selesai dimuat
+    const repaint = () => setTones(paint([...el.children]));
+    document.fonts.ready.then(repaint);
+    document.fonts.addEventListener("loadingdone", repaint);
+    return () => {
+      observer.disconnect();
+      document.fonts.removeEventListener("loadingdone", repaint);
+    };
   }, [round]);
 
   return (
@@ -124,6 +131,7 @@ export default function Skills() {
                 dragConstraints={board}
                 dragElastic={0.2}
                 dragTransition={{ bounceStiffness: 300, bounceDamping: 18 }}
+                onDragStart={() => play.pop(i)}
                 initial={{ scale: 0, rotate: tilts[i % tilts.length] - 25 }}
                 whileInView={{
                   scale: 1,

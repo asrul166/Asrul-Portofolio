@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Mail, Github } from "lucide-react";
+import { ArrowUpRight, Mail, Github, Play } from "lucide-react";
 import Typed from "./Typed";
 import Magnetic from "./Magnetic";
 import usePointerFine from "../hooks/usePointerFine";
 import { EMAIL, GITHUB } from "../data/site";
 import { copyEmail } from "../lib/toast";
+import { openShowreel } from "../lib/showreel";
+import { play } from "../lib/sound";
 
 const clock = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Asia/Makassar",
@@ -116,6 +118,7 @@ export default function Hero() {
                 drag={canDrag}
                 dragSnapToOrigin
                 dragElastic={0.6}
+                onDragStart={() => play.pop(i + 2)}
                 whileDrag={{ scale: 1.2, zIndex: 30 }}
                 className={`relative inline-block ${canDrag ? "cursor-grab active:cursor-grabbing" : ""}`}
               >
@@ -183,6 +186,19 @@ export default function Hero() {
               </a>
             </Magnetic>
           </div>
+
+          <button
+            type="button"
+            onClick={openShowreel}
+            aria-haspopup="dialog"
+            className="group mt-5 inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wide text-fg outline-none"
+          >
+            <span className="grid h-7 w-7 place-items-center rounded-full border-2 border-fg bg-sticker-pink text-blk shadow-[2px_2px_0_var(--color-fg)] transition-transform group-hover:scale-110 group-hover:-rotate-12 group-focus-visible:ring-2 group-focus-visible:ring-fg">
+              <Play size={12} fill="currentColor" />
+            </span>
+            <span className="underline decoration-2 underline-offset-4 decoration-sticker-pink">watch the showreel</span>
+            <span className="text-muted">0:28</span>
+          </button>
         </motion.div>
 
         {/* kanan: Spotify (ditambah float-y dan animationDelay) */}

@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Menu, X, ArrowUpRight, Moon, Sun, Terminal } from "lucide-react";
+import { Menu, X, ArrowUpRight, Moon, Sun, Terminal, Volume2, VolumeX } from "lucide-react";
 import { toggleTheme, useTheme } from "../lib/theme";
+import { toggleSound, useSound } from "../lib/sound";
 
 const links = [
   { href: "#top", id: "top", label: "Home" },
@@ -18,6 +19,7 @@ export default function Navbar({ onOpenPalette }) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("top");
   const theme = useTheme();
+  const sound = useSound();
 
   useEffect(() => {
     const ids = ["top", "about", "projects", "skills", "contact"];
@@ -79,6 +81,26 @@ export default function Navbar({ onOpenPalette }) {
           >
             <Terminal size={14} />
             <span className="font-mono normal-case">Ctrl K</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={toggleSound}
+            data-sound="none"
+            aria-pressed={sound}
+            aria-label={sound ? "Turn sound effects off" : "Turn 8-bit sound effects on"}
+            title={sound ? "Sound: on" : "Sound: off"}
+            className={`${round} ${sound ? "!bg-sticker-green !text-blk" : ""}`}
+          >
+            <motion.span
+              key={sound ? "on" : "off"}
+              initial={{ scale: 0, rotate: -20 }}
+              animate={{ scale: 1, rotate: 0 }}
+              transition={{ type: "spring", stiffness: 400, damping: 14 }}
+              className="grid place-items-center"
+            >
+              {sound ? <Volume2 size={17} /> : <VolumeX size={17} />}
+            </motion.span>
           </button>
 
           <button

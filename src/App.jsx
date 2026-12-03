@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, MotionConfig } from "framer-motion";
 import Navbar from "./components/Navbar";
@@ -13,12 +13,22 @@ import Marquee from "./components/Marquee";
 import ScrollProgress from "./components/ScrollProgress";
 import Toaster from "./components/Toast";
 import CommandPalette from "./components/CommandPalette";
+import ShowreelModal from "./components/ShowreelModal";
+import NowPlaying from "./components/NowPlaying";
+import { installSoundEvents } from "./lib/sound";
+import { onShowreel } from "./lib/showreel";
 
 const wrap = "mx-auto max-w-5xl px-6";
 const stackWords = ["Frappe", "Tailwind CSS", "Node.js", "PostgreSQL", "TypeScript", "Firebase", "Dart"];
 
 export default function App() {
   const [palette, setPalette] = useState(false);
+  const [showreel, setShowreel] = useState(false);
+  const closeShowreel = useCallback(() => setShowreel(false), []);
+
+  // bunyi 8-bit untuk klik & hover (hanya kalau suara dinyalakan)
+  useEffect(() => installSoundEvents(), []);
+  useEffect(() => onShowreel(() => setShowreel(true)), []);
 
   // Ctrl+K / ⌘K membuka-tutup command palette
   useEffect(() => {
@@ -63,9 +73,11 @@ export default function App() {
         {createPortal(
           <AnimatePresence>
             {palette && <CommandPalette key="palette" onClose={() => setPalette(false)} />}
+            {showreel && <ShowreelModal key="showreel" onClose={closeShowreel} />}
           </AnimatePresence>,
           document.body
         )}
+        <NowPlaying />
       </div>
     </MotionConfig>
   );
