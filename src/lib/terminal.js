@@ -36,7 +36,7 @@ export const terminal = {
   },
   whoami: {
     about: "who is this guy",
-    run: () => ({ out: ["asrul — informatics engineering student, makassar.", "builds web, mobile & ERP things. open to freelance."] }),
+    run: () => ({ out: ["asrul said — programmer from bantaeng, based in makassar.", "builds web, mobile & ERP things. open to freelance."] }),
   },
   ls: {
     about: "list projects",

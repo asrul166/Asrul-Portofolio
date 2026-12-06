@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import process from 'node:process'
-import { GITHUB, INSTAGRAM } from './src/data/site.js'
+import { GITHUB, INSTAGRAM, LINKEDIN } from './src/data/site.js'
 
 // alamat situs untuk meta tag og:image dkk. di index.html.
 // Di Vercel terisi otomatis dari domain produksi; bisa ditimpa dengan env SITE_URL.
@@ -25,14 +25,20 @@ const seo = () => ({
     const person = {
       '@context': 'https://schema.org',
       '@type': 'Person',
-      name: 'Asrul',
+      name: 'Asrul Said',
+      alternateName: 'Asrul',
       url: `${SITE_URL}/`,
       image: `${SITE_URL}/share.png`,
-      jobTitle: 'Informatics Engineering student',
-      address: { '@type': 'PostalAddress', addressLocality: 'Makassar', addressCountry: 'ID' },
-      alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universitas Dipa Makassar' },
-      knowsAbout: ['Web development', 'React', 'Mobile development', 'ERPNext', 'Frappe'],
-      sameAs: [GITHUB.url, INSTAGRAM.url],
+      jobTitle: 'Programmer',
+      description: 'Programmer and web & mobile developer from Bantaeng, South Sulawesi. Informatics Engineering student.',
+      homeLocation: { '@type': 'Place', name: 'Bantaeng, Sulawesi Selatan, Indonesia' },
+      address: { '@type': 'PostalAddress', addressLocality: 'Bantaeng', addressRegion: 'Sulawesi Selatan', addressCountry: 'ID' },
+      alumniOf: [
+        { '@type': 'CollegeOrUniversity', name: 'Universitas Dipa Makassar' },
+        { '@type': 'HighSchool', name: 'SMAN 4 Bantaeng' },
+      ],
+      knowsAbout: ['Web development', 'Mobile development', 'React', 'Next.js', 'Node.js', 'Flutter', 'ERPNext', 'Frappe', 'n8n'],
+      sameAs: [LINKEDIN.url, GITHUB.url, INSTAGRAM.url],
     }
     return [
       { tag: 'link', attrs: { rel: 'canonical', href: `${SITE_URL}/` }, injectTo: 'head' },

@@ -169,8 +169,8 @@ export default function About() {
 
         <div className="relative z-10">
           <p className="font-hand text-2xl leading-snug text-soft">
-            Informatics Engineering student building web apps, Android apps,
-            and ERP systems, one small working project at a time.
+            Informatics Engineering student from Bantaeng, building web apps,
+            Android apps, and ERP systems, one small working project at a time.
           </p>
           <a
             href="#projects"

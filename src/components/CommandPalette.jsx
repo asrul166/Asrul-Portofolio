@@ -9,13 +9,14 @@ import {
   Github,
   Home,
   Layers,
+  Linkedin,
   Music,
   Send,
   SunMoon,
   User,
   Volume2,
 } from "lucide-react";
-import { GITHUB, INSTAGRAM } from "../data/site";
+import { GITHUB, INSTAGRAM, LINKEDIN } from "../data/site";
 import { copyEmail } from "../lib/toast";
 import { toggleTheme } from "../lib/theme";
 import { openShowreel } from "../lib/showreel";
@@ -37,6 +38,7 @@ const commands = [
   { id: "sound", label: "sound --toggle", hint: "8-bit sound effects", keys: "audio mute volume sfx retro", icon: Volume2, run: toggleSound },
   { id: "music", label: "play music", hint: "Chiptune soundtrack", keys: "song chiptune 8bit retro", icon: Music, run: playMusic },
   { id: "email", label: "copy email", hint: "Copy address to clipboard", keys: "mail gmail", icon: Copy, run: copyEmail },
+  { id: "linkedin", label: "open linkedin", hint: LINKEDIN.label, keys: "cv resume work social", icon: Linkedin, run: visit(LINKEDIN.url) },
   { id: "github", label: "open github", hint: GITHUB.label, keys: "code repo", icon: Github, run: visit(GITHUB.url) },
   { id: "instagram", label: "open instagram", hint: INSTAGRAM.label, keys: "ig social", icon: AtSign, run: visit(INSTAGRAM.url) },
 ];

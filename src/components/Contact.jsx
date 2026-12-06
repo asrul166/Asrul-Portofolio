@@ -1,9 +1,9 @@
 import React, { Suspense, lazy, useState } from "react";
-import { Mail, Instagram, Github, Copy, ArrowUpRight } from "lucide-react";
+import { Mail, Instagram, Github, Linkedin, Copy, ArrowUpRight } from "lucide-react";
 import SectionTitle from "./SectionTitle";
 import Reveal from "./Reveal";
 import Magnetic from "./Magnetic";
-import { EMAIL, GITHUB, INSTAGRAM } from "../data/site";
+import { EMAIL, GITHUB, INSTAGRAM, LINKEDIN } from "../data/site";
 import { copyEmail } from "../lib/toast";
 import { button, card, field } from "./formStyles";
 
@@ -143,6 +143,13 @@ export default function Contact() {
               </span>
               <Copy size={15} className={hint} />
             </button>
+            <a href={LINKEDIN.url} target="_blank" rel="noreferrer" className={linkCard}>
+              <span className={`${iconBox} bg-sticker-green`}>
+                <Linkedin size={16} />
+              </span>
+              <span className="text-sm font-semibold text-fg">{LINKEDIN.label}</span>
+              <ArrowUpRight size={15} className={hint} />
+            </a>
             <a href={GITHUB.url} target="_blank" rel="noreferrer" className={linkCard}>
               <span className={`${iconBox} bg-sticker-blue`}>
                 <Github size={16} />

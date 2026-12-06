@@ -1,7 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { ArrowUp, ArrowUpRight, Github, Instagram, Mail } from "lucide-react";
-import { EMAIL, GITHUB, INSTAGRAM } from "../data/site";
+import { ArrowUp, ArrowUpRight, Github, Instagram, Linkedin, Mail } from "lucide-react";
+import { EMAIL, GITHUB, INSTAGRAM, LINKEDIN } from "../data/site";
 
 const social =
   "grid h-10 w-10 place-items-center rounded-full border-2 border-cream text-cream outline-none transition-colors hover:bg-sticker-yellow hover:text-blk hover:border-sticker-yellow focus-visible:bg-sticker-yellow focus-visible:text-blk";
@@ -39,6 +39,9 @@ export default function Footer() {
           <div className="flex gap-2">
             <a href={`mailto:${EMAIL}`} aria-label="Email" className={social}>
               <Mail size={16} />
+            </a>
+            <a href={LINKEDIN.url} target="_blank" rel="noreferrer" aria-label="LinkedIn" className={social}>
+              <Linkedin size={16} />
             </a>
             <a href={GITHUB.url} target="_blank" rel="noreferrer" aria-label="GitHub" className={social}>
               <Github size={16} />
