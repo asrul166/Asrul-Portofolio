@@ -163,7 +163,7 @@ export default function Hero() {
             <span className="inline-block h-6 w-6 rounded-full border-2 border-fg bg-sticker-pink align-middle" />
           </h2>
 
-          <p className="mt-4 font-hand text-2xl leading-snug text-soft">
+          <p className="mx-auto mt-4 max-w-md text-base md:text-lg leading-relaxed text-soft">
             Web apps, Mobile apps, and ERP systems. I learn by building them,
             one small working piece at a time.
           </p>

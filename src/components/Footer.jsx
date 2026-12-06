@@ -60,7 +60,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-10 flex flex-col items-center justify-between gap-2 border-t-2 border-cream/20 pt-6 font-mono text-sm text-cream/70 sm:flex-row">
-          <span>© {new Date().getFullYear()} Asrul</span>
+          <span>© {new Date().getFullYear()} Asrul Said</span>
           <span>built with React + Tailwind</span>
         </div>
       </div>

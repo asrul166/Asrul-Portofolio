@@ -106,7 +106,7 @@ function BlinkPhoto({ base, alt }) {
     >
       <img
         src={base}
-        alt="Asrul"
+        alt="Asrul Said"
         loading="lazy"
         className="base absolute inset-0 w-full h-full object-cover object-bottom"
       />
@@ -154,7 +154,7 @@ export default function About() {
               className="float-y mt-3 inline-block"
               style={{ animationDelay: "0.7s" }}
             >
-              Asrul
+              Asrul Said
             </span>
           </h2>
           <a
@@ -168,7 +168,7 @@ export default function About() {
         <BlinkPhoto base={PHOTO_BASE} alt={PHOTO_ALT} />
 
         <div className="relative z-10">
-          <p className="font-hand text-2xl leading-snug text-soft">
+          <p className="text-base md:text-lg leading-relaxed text-soft">
             Informatics Engineering student from Bantaeng, building web apps,
             Android apps, and ERP systems, one small working project at a time.
           </p>
