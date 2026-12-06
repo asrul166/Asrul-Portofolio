@@ -45,9 +45,9 @@ export default function Navbar({ onOpenPalette }) {
         <a
           href="#top"
           aria-label="Home"
-          className="pointer-events-auto justify-self-start grid place-items-center w-10 h-10 rounded-full border-2 border-fg bg-sticker-orange font-display font-bold shadow-[2px_2px_0_var(--color-fg)]"
+          className="pointer-events-auto justify-self-start grid place-items-center w-10 h-10 -rotate-4 rounded-[10px] border-2 border-fg bg-sticker-yellow font-name text-lg font-extrabold tracking-tighter shadow-[2px_2px_0_var(--color-fg)] transition-transform hover:rotate-0"
         >
-          A
+          AS
         </a>
 
         <nav className="pointer-events-auto hidden md:flex items-center gap-1 rounded-full border-2 border-fg bg-chip p-1 shadow-[3px_3px_0_var(--color-fg)]">
