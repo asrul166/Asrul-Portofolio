@@ -158,7 +158,10 @@ export default function About() {
             </span>
           </h2>
           <p className="mt-2 -rotate-2 font-hand text-2xl text-soft">
-            but just call me <span className="font-bold text-fg">Accul</span>
+            but just call me{" "}
+            <span className="whitespace-nowrap">
+              <span className="font-bold text-fg">Accul</span> 😁✌️
+            </span>
           </p>
           <a
             href="#contact"
