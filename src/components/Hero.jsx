@@ -42,7 +42,7 @@ const bootLines = [
 const stickers = [
   { t: "Web Development", c: "bg-sticker-blue", r: "-rotate-3" },
   { t: "Mobile", c: "bg-sticker-green", r: "rotate-2" },
-  { t: "ERPNext / Frappe", c: "bg-sticker-yellow", r: "-rotate-1" },
+  { t: "ERP Systems", c: "bg-sticker-yellow", r: "-rotate-1" },
   { t: "Makassar, ID", c: "bg-sticker-pink", r: "rotate-3" },
 ];
 
