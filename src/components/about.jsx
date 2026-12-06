@@ -157,9 +157,12 @@ export default function About() {
               Asrul Said
             </span>
           </h2>
+          <p className="mt-2 -rotate-2 font-hand text-2xl text-soft">
+            but just call me <span className="font-bold text-fg">Accul</span>
+          </p>
           <a
             href="#contact"
-            className="btn-press mt-6 inline-block rounded-md border-2 border-fg bg-fg px-5 py-2.5 text-sm font-bold uppercase tracking-wide text-bg shadow-[3px_3px_0_#F7C948] transition-transform hover:-translate-y-0.5"
+            className="btn-press mt-5 inline-block rounded-md border-2 border-fg bg-fg px-5 py-2.5 text-sm font-bold uppercase tracking-wide text-bg shadow-[3px_3px_0_#F7C948] transition-transform hover:-translate-y-0.5"
           >
             Get in touch
           </a>

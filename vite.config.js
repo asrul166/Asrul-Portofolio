@@ -26,7 +26,7 @@ const seo = () => ({
       '@context': 'https://schema.org',
       '@type': 'Person',
       name: 'Asrul Said',
-      alternateName: 'Asrul',
+      alternateName: ['Asrul', 'Accul'],
       url: `${SITE_URL}/`,
       image: `${SITE_URL}/share.png`,
       jobTitle: 'Programmer',
