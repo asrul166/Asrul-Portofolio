@@ -2,7 +2,7 @@ import React, { useRef } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { RevealItem } from "./Reveal";
 
-// WebP 1080×1350 dengan latar transparan, hasil render profile1.svg / profile2.svg (5,6 MB → ±65 KB).
+// WebP 1080×1350 dengan latar transparan (±65 KB per foto).
 const PHOTO_BASE = "/profile1.webp";
 const PHOTO_ALT = "/profile2.webp";
 const ALT_SCALE = 1.04; 

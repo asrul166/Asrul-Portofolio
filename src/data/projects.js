@@ -45,7 +45,7 @@ export const projects = [
     link: "https://amanji-mks.vercel.app",
     repo: "",
     year: "2026",
-    role: "",
+    role: "Proyek solo",
   },
   {
     id: "erpnext-n8n",
@@ -75,7 +75,7 @@ export const projects = [
     link: "",
     repo: "",
     year: "",
-    role: "",
+    role: "Proyek solo",
   },
   {
     id: "e-shopper",
@@ -104,7 +104,7 @@ export const projects = [
     link: "",
     repo: "",
     year: "",
-    role: "",
+    role: "Proyek solo",
   },
   {
     id: "umkm-makassar-map",
@@ -175,7 +175,7 @@ export const projects = [
     link: "",
     repo: "",
     year: "",
-    role: "",
+    role: "Proyek solo",
   },
   {
     id: "komisia",
@@ -213,7 +213,7 @@ export const projects = [
     link: "",
     repo: "",
     year: "",
-    role: "",
+    role: "Proyek solo",
   },
   {
     id: "simks",
